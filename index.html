@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>My Music Player</title>
+  </head>
+
+  <body>
+    <div class="window">
+      <!-- Title bar -->
+      <div class="titlebar">
+        <div class="dot-red"></div>
+        <div class="dot-yellow"></div>
+        <div class="dot-green"></div>
+        <div class="title-lable">My Music Player</div>
+      </div>
+
+      <!-- Main player -->
+      <div class="main">
+        <!-- LEFT PANEL -->
+        <div class="left">
+          <!-- Song playing -->
+          <div class="song-title" id="song-title">Home</div>
+          <div class="song-artist" id="song-artist">Artist</div>
+          <div class="song-wrap" id="song-wrap">
+            <div class="song-placeholder" id="song-place-holder">
+              <span>Loading...💫</span>
+            </div>
+            <img
+              class="song-cover"
+              id="song-cover"
+              src=""
+              style="display: none"
+            />
+          </div>
+          <!-- Input link row -->
+          <div class="input-link-row" id="input-link-row">
+            <input
+              class="input-row"
+              id="input-row"
+              type="url"
+              placeholder="Paste a Youtube Music link..."
+            />
+            <button class="input-button" onclick="loadYoutube()">Load</button>
+          </div>
+          <!-- Status -->
+          <div class="status" id="status"><i>(Waiting for a link)</i></div>
+          <!-- Progress time bar -->
+          <div
+            style="width: 100%; display: flex; flex-direction: column; gap: 4px"
+          >
+            <div class="progress-bar" id="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="time-row">
+              <span id="time-now">0:00</span>
+              <span id="time-total">0:00</span>
+            </div>
+          </div>
+          <!-- Volume bar -->
+          <div class="volume-bar">
+            <span style="font-size: 13px">🫐</span>
+            <input
+              class="volume-slider"
+              id="volume-slider"
+              type="range"
+              min="0"
+              max="100"
+              step="1"
+              value="80"
+            />
+            <span style="font-size: 13px">🫐🫐🫐</span>
+          </div>
+          <!-- Controls -->
+          <div class="control-button">
+            <!-- Play back button -->
+            <button class="play-back-button" id="play-back-button">
+              <svg width="18" height="14" viewBox="0 0 20 16" fill="white">
+                <rect x="0" y="4" width="3" height="8" />
+                <polygon points="17,0 17,16 3,8" />
+              </svg>
+            </button>
+            <!-- Play button -->
+            <button class="play-button" id="play-button">
+              <svg
+                id="icon-play"
+                width="20"
+                height="20"
+                viewBox="0 0 22 22"
+                fill="white"
+              >
+                <polygon points="5,2 19,11 5,20" />
+              </svg>
+              <svg
+                id="icon-pause"
+                width="20"
+                height="20"
+                viewBox="0 0 22 22"
+                fill="white"
+                style="display: none"
+              >
+                <rect x="4" y="3" width="5" height="16" rx="1.5" />
+                <rect x="13" y="3" width="5" height="16" rx="1.5" />
+              </svg>
+            </button>
+            <!-- Play next button -->
+            <button class="play-next-button" id="play-next-button">
+              <svg width="18" height="14" viewBox="0 0 20 16" fill="white">
+                <rect x="17" y="4" width="3" height="8" />
+                <polygon points="3,0 3,16 17,8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right">
+          <!-- Header -->
+          <div class="history-header">
+            <span class="history-title">🎵 History</span>
+            <span class="history-count" id="history-count">0 played</span>
+          </div>
+          <!-- History list -->
+          <div class="history-list" id="history-list">
+            <div class="no-history" id="no-history">
+              No history yet.
+              <br />
+              Load a Youtube Music link to start🎸
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style="
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      "
+    >
+      <div id="youtube-player"></div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
